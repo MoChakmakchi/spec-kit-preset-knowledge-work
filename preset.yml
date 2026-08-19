@@ -1,0 +1,96 @@
+schema_version: "1.0"
+
+preset:
+  id: "knowledge-work"
+  name: "Knowledge Work"
+  version: "0.1.0"
+  description: "Adapts Spec Kit for research, analysis, documentation, and other knowledge work."
+  author: "Your Name"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=0.1.0"
+
+provides:
+  templates:
+    - type: "template"
+      name: "spec-template"
+      file: "templates/spec-template.md"
+      description: "Knowledge-work brief"
+      replaces: "spec-template"
+
+    - type: "template"
+      name: "plan-template"
+      file: "templates/plan-template.md"
+      description: "Knowledge-work research and execution plan"
+      replaces: "plan-template"
+
+    - type: "template"
+      name: "tasks-template"
+      file: "templates/tasks-template.md"
+      description: "Knowledge-work task breakdown"
+      replaces: "tasks-template"
+
+    - type: "command"
+      name: "speckit.specify"
+      file: "commands/speckit.specify.md"
+      description: "Create a structured knowledge-work brief"
+      replaces: "speckit.specify"
+
+    - type: "command"
+      name: "speckit.plan"
+      file: "commands/speckit.plan.md"
+      description: "Create a research or knowledge-work plan"
+      replaces: "speckit.plan"
+
+    - type: "command"
+      name: "speckit.clarify"
+      file: "commands/speckit.clarify.md"
+      description: "Clarify material knowledge-work brief ambiguities"
+      replaces: "speckit.clarify"
+
+    - type: "command"
+      name: "speckit.tasks"
+      file: "commands/speckit.tasks.md"
+      description: "Generate dependency-ordered knowledge-work tasks"
+      replaces: "speckit.tasks"
+
+    - type: "command"
+      name: "speckit.implement"
+      file: "commands/speckit.implement.md"
+      description: "Execute knowledge-work tasks and produce the deliverable"
+      replaces: "speckit.implement"
+
+    # Custom preset commands intentionally use two dot-separated segments.
+    # Spec Kit treats names with three or more segments as extension commands
+    # and skips them when the corresponding extension is not installed.
+    - type: "command"
+      name: "speckit.research-init"
+      file: "commands/speckit.research.init.md"
+      description: "Initialize persistent research state"
+
+    - type: "command"
+      name: "speckit.research-explore"
+      file: "commands/speckit.research.explore.md"
+      description: "Run budget-aware research exploration"
+
+    - type: "command"
+      name: "speckit.research-verify"
+      file: "commands/speckit.research.verify.md"
+      description: "Adversarially verify material research claims"
+
+    - type: "command"
+      name: "speckit.research-status"
+      file: "commands/speckit.research.status.md"
+      description: "Render a compact research-state snapshot"
+
+    - type: "command"
+      name: "speckit.research-report"
+      file: "commands/speckit.research.report.md"
+      description: "Synthesize persistent research state into research.md"
+
+tags:
+  - "research"
+  - "knowledge-work"
+  - "documentation"
+  - "analysis"
