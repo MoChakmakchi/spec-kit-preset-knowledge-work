@@ -5,19 +5,68 @@ preset:
   name: "Knowledge Work"
   version: "0.1.0"
   description: "Adapts Spec Kit for research, analysis, documentation, and other knowledge work."
+  # TODO: add author and repo
   author: "Your Name"
+  repository: "https://github.com/your-org/spec-kit-preset-my-preset"
   license: "MIT"
 
+# Requirements for this preset
 requires:
+  # CUSTOMIZE: Minimum spec-kit version required
   speckit_version: ">=0.1.0"
 
+# Templates provided by this preset
 provides:
   templates:
+    # CUSTOMIZE: Define your template overrides
+    # Templates are document scaffolds (spec-template.md, plan-template.md, etc.)
+    #
+    # Strategy options (optional, defaults to "replace"):
+    #   replace  - Fully replaces the lower-priority template (default)
+    #   prepend  - Places this content BEFORE the lower-priority template
+    #   append   - Places this content AFTER the lower-priority template
+    #   wrap     - Uses {CORE_TEMPLATE} placeholder (templates/commands) or
+    #              $CORE_SCRIPT placeholder (scripts), replaced with lower-priority content
+    #
+    # Note: Scripts only support "replace" and "wrap" strategies.
     - type: "template"
       name: "spec-template"
       file: "templates/spec-template.md"
       description: "Knowledge-work brief"
-      replaces: "spec-template"
+      replaces: "spec-template"  # Which core template this overrides (optional)
+
+    # ADD MORE TEMPLATES: Copy this block for each template
+    # - type: "template"
+    #   name: "plan-template"
+    #   file: "templates/plan-template.md"
+    #   description: "Custom plan template"
+    #   replaces: "plan-template"
+
+    # COMPOSITION EXAMPLES:
+    # The `file` field points to the content file (can differ from the
+    # convention path `templates/<name>.md`). The `name` field identifies
+    # which template to compose with in the priority stack.
+    #
+    # Append additional sections to an existing template:
+    # - type: "template"
+    #   name: "spec-template"
+    #   file: "templates/spec-addendum.md"
+    #   description: "Add compliance section to spec template"
+    #   strategy: "append"
+    #
+    # Wrap a command with preamble/sign-off:
+    # - type: "command"
+    #   name: "speckit.specify"
+    #   file: "commands/specify-wrapper.md"
+    #   description: "Wrap specify command with compliance checks"
+    #   strategy: "wrap"
+    #   # In the wrapper file, use {CORE_TEMPLATE} where the original content goes
+
+    # OVERRIDE EXTENSION TEMPLATES:
+    # Presets sit above extensions in the resolution stack, so you can
+    # override templates provided by any installed extension.
+    # For example, if the "myext" extension provides a spec-template,
+    # the preset's version above will take priority automatically.
 
     - type: "template"
       name: "plan-template"
@@ -31,6 +80,12 @@ provides:
       description: "Knowledge-work task breakdown"
       replaces: "tasks-template"
 
+    # Command overrides (AI agent workflow prompts)
+    # Presets can override both core and extension commands.
+    # Commands are automatically registered into all detected agent
+    # directories (.claude/commands/, .gemini/commands/, etc.)
+
+    # Override a core command:
     - type: "command"
       name: "speckit.specify"
       file: "commands/speckit.specify.md"
@@ -43,52 +98,44 @@ provides:
       description: "Create a research or knowledge-work plan"
       replaces: "speckit.plan"
 
-    - type: "command"
-      name: "speckit.clarify"
-      file: "commands/speckit.clarify.md"
-      description: "Clarify material knowledge-work brief ambiguities"
-      replaces: "speckit.clarify"
+    # Research commands
+    # Adapted from the Research Harness methodology and maintained directly
+    # by this preset. These are new commands, not core Spec Kit overrides.
 
     - type: "command"
-      name: "speckit.tasks"
-      file: "commands/speckit.tasks.md"
-      description: "Generate dependency-ordered knowledge-work tasks"
-      replaces: "speckit.tasks"
-
-    - type: "command"
-      name: "speckit.implement"
-      file: "commands/speckit.implement.md"
-      description: "Execute knowledge-work tasks and produce the deliverable"
-      replaces: "speckit.implement"
-
-    # Custom preset commands intentionally use two dot-separated segments.
-    # Spec Kit treats names with three or more segments as extension commands
-    # and skips them when the corresponding extension is not installed.
-    - type: "command"
-      name: "speckit.research-init"
+      name: "speckit.research.init"
       file: "commands/speckit.research.init.md"
-      description: "Initialize persistent research state"
+      description: "Initialize persistent research state for the active work item"
 
     - type: "command"
-      name: "speckit.research-explore"
+      name: "speckit.research.explore"
       file: "commands/speckit.research.explore.md"
-      description: "Run budget-aware research exploration"
+      description: "Run budget-aware research and curate evidence"
 
     - type: "command"
-      name: "speckit.research-verify"
+      name: "speckit.research.verify"
       file: "commands/speckit.research.verify.md"
-      description: "Adversarially verify material research claims"
+      description: "Verify important research claims against appropriate sources"
 
     - type: "command"
-      name: "speckit.research-status"
+      name: "speckit.research.status"
       file: "commands/speckit.research.status.md"
-      description: "Render a compact research-state snapshot"
+      description: "Show a compact snapshot of persistent research state"
 
     - type: "command"
-      name: "speckit.research-report"
+      name: "speckit.research.report"
       file: "commands/speckit.research.report.md"
-      description: "Synthesize persistent research state into research.md"
+      description: "Synthesize research state into the work item's research artifact"
+      
+    # Script templates (reserved for future use)
+    # - type: "script"
+    #   name: "create-new-feature"
+    #   file: "scripts/bash/create-new-feature.sh"
+    #   description: "Custom feature creation script"
+    #   replaces: "create-new-feature"
 
+# CUSTOMIZE: Add relevant tags (2-5 recommended)
+# Used for discovery in catalog
 tags:
   - "research"
   - "knowledge-work"
