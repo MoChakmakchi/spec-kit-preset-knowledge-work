@@ -73,6 +73,42 @@ when applicable. Detail lines immediately below a task must specify:
 - `Output`: exact project-relative path;
 - `Quality`: observable completion standard;
 - `Depends on`: task IDs, or `none`.
+- `Protocol`: include only for persistent-research tasks; one of
+  `speckit.research.init`, `speckit.research.explore`,
+  `speckit.research.verify`, or `speckit.research.report`.
+
+## Research Task Routing
+
+Read the plan's `New Research Required` decision and existing `research.md` and
+research-state artifacts.
+
+- If the decision is missing or ambiguous, stop and require the plan to record
+  `yes` or `no`; do not infer whether new research is authorized.
+- If the decision is `no`, generate no research initialization, exploration,
+  verification, status, or report tasks. Drafting and analysis use the existing
+  inputs identified by the plan.
+- If the decision is `yes` and sufficient completed research is not already
+  present, generate an explicit dependency chain:
+  1. one idempotent initialization task with
+     `Protocol: speckit.research.init`;
+  2. one or more mission-bounded exploration tasks with
+     `Protocol: speckit.research.explore`;
+  3. a selective verification task with
+     `Protocol: speckit.research.verify` only when the plan defines material
+     verification triggers; its quality condition must allow “no claims met
+     the triggers” without spending verification budget;
+  4. exactly one synthesis task with `Protocol: speckit.research.report` after
+     exploration and any required verification are sufficiently complete.
+- Do not generate `speckit.research.status` as a required task or dependency.
+  It is a read-only inspection/resumption aid that the executor may use after
+  interruption.
+- Do not repeat research tasks already completed in persistent state. If an
+  existing research report adequately satisfies the plan, make downstream
+  analysis/drafting tasks consume it directly.
+- Make every downstream task that needs newly researched evidence depend on the
+  report task, not directly on exploration or raw research-state files.
+- Task text names the protocol contract; it must not assume that one slash
+  command can programmatically dispatch another slash command.
 
 ## Validation
 
@@ -82,6 +118,10 @@ Before writing the completion report, confirm that:
 - every task has an exact output path and completion standard;
 - dependencies refer to existing earlier tasks and contain no cycles;
 - all questions and success criteria are covered;
+- conditional research tasks match the plan's `New Research Required` decision;
+- every task that gathers or validates new evidence has an explicit `Protocol`;
+- every new-evidence consumer depends on the single research-report task;
+- verification is limited to defined material triggers and status is optional;
 - parallel markers are safe;
 - no placeholders or sample tasks remain.
 

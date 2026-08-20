@@ -19,11 +19,11 @@ instruction.
 | `speckit.specify` | command | Create and validate a work brief |
 | `speckit.plan` | command | Plan methods, structure, and validation |
 | `speckit.tasks` | command | Generate knowledge-work execution tasks |
-| `speckit.research-init` | command | Initialize persistent research state |
-| `speckit.research-explore` | command | Explore sources within explicit budgets |
-| `speckit.research-verify` | command | Adversarially verify material claims |
-| `speckit.research-status` | command | Render a compact, read-only state snapshot |
-| `speckit.research-report` | command | Synthesize state into `research.md` |
+| `speckit.research.init` | command | Initialize persistent research state |
+| `speckit.research.explore` | command | Explore sources within explicit budgets |
+| `speckit.research.verify` | command | Adversarially verify material claims |
+| `speckit.research.status` | command | Render a compact, read-only state snapshot |
+| `speckit.research.report` | command | Synthesize state into `research.md` |
 
 ## Typical Workflow
 
@@ -31,12 +31,15 @@ instruction.
 speckit.specify
   → speckit.clarify (when needed)
   → speckit.plan
-  → speckit.research-init
-  → speckit.research-explore
-  ↔ speckit.research-verify / speckit.research-status
-  → speckit.research-report
   → speckit.tasks
-  → execute tasks and validate the deliverable
+  → speckit.implement
+
+During implementation, only when the plan requires new evidence:
+  research.init → research.explore
+                → research.verify (only for material claims when needed)
+                → research.report
+
+research.status is optional for inspection or resumption.
 ```
 
 Research state is stored under the active work item by default:
@@ -51,7 +54,7 @@ specs/<work-item>/research/
 └── observations.md
 ```
 
-Canonical defaults live in `commands/speckit.research-init.md`. Projects may
+Canonical defaults live in `commands/speckit.research.init.md`. Projects may
 override them in `.specify/research/research-config.yml`; no configuration file
 is required.
 
@@ -65,9 +68,9 @@ specify preset resolve tasks-template
 ```
 
 After installation, confirm that all commands in the table above were
-registered for the active agent. Run the workflow on at least one current web
-research project and one supplied-document project, including a resume from
-`speckit.research-status` in a fresh session.
+registered for the active agent. Test one work item that needs new evidence and
+one that does not; the latter must not initialize research state. Also test
+optional resumption through `speckit.research.status` in a fresh session.
 
 ## Attribution
 

@@ -138,20 +138,44 @@ Phases
 
 Phase 0: Strategy & Methodology
 
-1.  Extract unknowns from Execution Context above:
+1.  Decide whether execution requires new evidence.
+
+    Record this decision in the planning section of `research.md`:
+
+      - New Research Required: yes | no
+      - Rationale: [why existing inputs are or are not sufficient]
+
+    Choose `yes` only when answering the brief requires finding, inspecting,
+    or validating evidence that is not already adequate in supplied materials
+    or existing research state. Research is an execution capability, not a
+    mandatory planning phase.
+
+    If `yes`, also define without performing the research:
+
+      - Mission(s): [bounded question(s) the research must answer]
+      - Evidence Needed: [specific evidence and fitness/freshness requirements]
+      - Source Strategy: [where to look and what to exclude]
+      - Verification Triggers: [which material, uncertain, disputed,
+        time-sensitive, or load-bearing claims require verification]
+      - Completion Condition: [evidence sufficiency required before synthesis]
+
+    If `no`, identify the existing inputs that are sufficient. Do not create a
+    research mission, budget, or research-state directory.
+
+2.  Extract unknowns from Execution Context above:
 
       - For each NEEDS CLARIFICATION → discovery task
       - For each required evidence type → source strategy task
       - For each analytical framework → evaluation criteria task
 
-2.  Generate and dispatch planning agents (if needed):
+3.  Resolve planning choices without gathering source evidence:
 
     For each unknown in Execution Context:
       Task: "Determine approach for {unknown} given {brief context}"
     For each analytical choice:
       Task: "Define evaluation criteria using {framework} in {domain}"
 
-3.  Record the research strategy in `research.md` using format:
+4.  Record the research strategy in `research.md` using format:
 
       - Core Question: [What we are answering]
       - Method: [How we will answer it - e.g., comparative analysis, literature
@@ -162,7 +186,7 @@ Phase 0: Strategy & Methodology
 
 Output: `research.md` with all NEEDS CLARIFICATION resolved and questions
 clearly mapped. This is a method plan, not research findings. Preserve any
-existing `/speckit.research-report` managed block and human-authored content.
+existing `/speckit.research.report` managed block and human-authored content.
 
 Phase 1: Information Architecture & Prep
 
@@ -206,6 +230,11 @@ Key rules
       - Do not duplicate Research state inside the plan.
       - The plan should describe what must be researched and why; the research
         should track the active evidence-gathering process.
+      - Do not initialize or execute research during planning.
+      - If `New Research Required: no`, downstream tasks MUST NOT initialize or
+        invoke the research workflow.
+      - If `New Research Required: yes`, downstream task generation must turn
+        the defined missions into explicit persistent-research tasks.
   - Use absolute paths for filesystem operations; use project-relative paths for
     references in documentation.
   - ERROR on gate failures or unresolved clarifications.

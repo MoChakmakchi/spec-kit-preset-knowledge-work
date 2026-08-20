@@ -115,8 +115,9 @@ specs/<work-item>/research/
 If `RESEARCH_DIR/budget.md` already exists, **do not overwrite, truncate, or
 recreate research state**.
 
-Report that research is already initialized, then behave like
-`/speckit.research.status` and stop.
+Report that research is already initialized, render the same read-only compact
+snapshot defined by `/speckit.research.status` directly, and stop. Do not
+attempt to programmatically invoke another slash command.
 
 If the user supplied a genuinely new mission, append it to `## Mission` in
 `budget.md` as an additional numbered mission rather than replacing earlier

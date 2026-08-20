@@ -28,11 +28,11 @@ Default targets:
 
 ## Prerequisites
 
-Resolve `RESEARCH_DIR` exactly as in `/speckit.research-init`, including custom
+Resolve `RESEARCH_DIR` exactly as in `/speckit.research.init`, including custom
 `state.directory` and direct use of `state.fallback_directory`.
 
 Require initialized research (`budget.md` present). Otherwise instruct the user
-to run `/speckit.research-init` and stop.
+to run `/speckit.research.init` and stop.
 
 Load the remaining verification budget, existing `verification.md` records, and
 relevant `evidence.md` pointers.

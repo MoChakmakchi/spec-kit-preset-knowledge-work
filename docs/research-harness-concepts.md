@@ -68,7 +68,7 @@ Each load-bearing claim gets an append-only `V001`, `V002`, ... record: verdict
 (`verified/refuted/unverifiable`), method, confidence, evidence pointer, date.
 Two design points beyond simple logging:
 
-- **Adversarial stance** — `/speckit.research-verify` instructs the agent to
+- **Adversarial stance** — `/speckit.research.verify` instructs the agent to
   attempt refutation against the primary source, not to confirm the citation.
 - **Refutations propagate** — a refuted claim demotes its curated entry and
   surfaces as a suggested artifact correction, but the record is kept;
@@ -86,12 +86,12 @@ log auditable after the fact.
 The ledger in `budget.md` gives explicit budgets (searches, inspections,
 verifications) plus a render cap in tokens. Every command loads *slices*, not
 files: top-K curated by importance, the open frontier, the last N
-observations. `/speckit.research-status` is the rendering function exposed as a
+observations. `/speckit.research.status` is the rendering function exposed as a
 command — and doubles as the session-resume entry point.
 
 ### 8. Policy decisions → the four verbs
 
-Inside `/speckit.research-explore`, the agent's discretion is intentionally
+Inside `/speckit.research.explore`, the agent's discretion is intentionally
 narrowed to the paper's decision surface: **SEARCH** (what query), **INSPECT**
 (which candidate), **CURATE** (what to retain, at what importance), **STOP**
 (is marginal gain exhausted / is the mission answered). Everything else is
@@ -102,7 +102,7 @@ mission coverage with verified criticals.
 ### 9. Curated recall → requirement coverage
 
 The paper's headline metric is curated recall: did the evidence that matters
-end up in the curated set? `/speckit.research-report` translates this into SDD
+end up in the curated set? `/speckit.research.report` translates this into SDD
 terms: every question or research criterion in `spec.md` is classified
 `answered-verified / answered-supported / partially-answered / contradicted /
 unanswered`, and coverage counts are printed in `research.md`. Downstream
@@ -132,17 +132,24 @@ The research never edits `spec.md`, `plan.md`, or `tasks.md`. It feeds them:
 ```
 /speckit.specify ──▶ spec.md
                       │
-/speckit.plan ──────▶ plan.md + research strategy
+/speckit.plan ──────▶ plan.md + conditional research requirement
                       │
-        research/ ◀── /speckit.research-explore /speckit.research-verify
-                      │
-                      ▼
-                  research.md ◀── /speckit.research-report
-                      │
-                      ▼
                 /speckit.tasks
+                      │
+                /speckit.implement
+                      │ (only when tasks require new evidence)
+        research/ ◀── research.init / research.explore
+                      │ research.verify only for material claims
+                      ▼
+                  research.md ◀── research.report
+                      │
+                      ▼
+             dependent analysis/drafting tasks
 ```
 
-Initialization is explicit; this preset does not declare lifecycle hooks.
+Initialization is an explicit execution task when new evidence is required;
+work items with sufficient existing inputs do not create research state.
+`research.status` remains an optional read-only inspection/resumption command.
+This preset does not declare lifecycle hooks.
 Corrections flow as *suggested edits* through the report/verify outputs, so
 authorship of the spec remains with the user and the core workflow.

@@ -22,15 +22,17 @@ Each task must include these detail lines:
 - **Output**: Exact project-relative output path
 - **Quality**: Observable completion standard
 - **Depends on**: Earlier task IDs, or `none`
+- **Protocol**: Only for persistent-research tasks; the applicable
+  `speckit.research.*` contract
 
 <!--
   The tasks below are examples only. The __SPECKIT_COMMAND_TASKS__ command MUST
   replace them with project-specific tasks. Do not retain placeholders or
   sample tasks in generated tasks.md.
 
-  Research exploration and verification occur before task generation. Do not
-  repeat completed research here. Add a gap-resolution task only when
-  research.md explicitly identifies a material unresolved gap.
+  When the plan says new research is required, task generation inserts the
+  explicit persistent-research tasks before evidence-dependent analysis and
+  drafting. When no new research is required, no research tasks are generated.
 -->
 
 ## Phase 1: Execution Setup

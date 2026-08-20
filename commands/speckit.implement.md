@@ -83,6 +83,11 @@ Treat `research.md` as the evidence-bounded synthesis. Follow evidence IDs and
 source pointers when a task requires traceability; do not reopen exploration
 merely because research budget remains.
 
+Do not perform substantial ad-hoc research inside an ordinary analysis,
+drafting, or validation task. If that task needs new evidence not already
+available and no explicit research task authorizes it, stop and surface the
+missing task or planning ambiguity rather than bypassing persistent state.
+
 ### 4. Parse and validate the task graph
 
 Extract task IDs, phases, `[P]` markers, question/workstream labels, detail
@@ -95,10 +100,46 @@ Before execution, stop and report the defect if:
 - a task lacks enough information to identify its action or output;
 - a task requires a material scope, evidence, methodology, or deliverable
   decision that is not already resolved by the brief, plan, research, or task;
+- a task requires gathering or validating new evidence but lacks an explicit
+  persistent-research `Protocol`;
 - required input is missing and no earlier task produces it;
 - two purportedly parallel tasks modify the same output.
 
-### 5. Execute tasks
+### 5. Route persistent-research tasks
+
+Recognize a research task only by its explicit `Protocol` field. For these
+tasks, use the corresponding command file in this preset as the execution
+contract. The paths below are relative to
+`.specify/presets/knowledge-work/` in the project root:
+
+- `speckit.research.init` → `commands/speckit.research.init.md`;
+- `speckit.research.explore` → `commands/speckit.research.explore.md`;
+- `speckit.research.verify` → `commands/speckit.research.verify.md`;
+- `speckit.research.report` → `commands/speckit.research.report.md`.
+
+Read and follow the documented procedure directly in the current execution
+session. Spec Kit 0.16.5 command prompts do not provide a general mechanism for
+one slash command to programmatically dispatch and await another, so do not
+attempt slash-command invocation.
+
+Treat any user-facing “next command” recommendation in a research command as
+advisory. During implementation, the task graph controls what runs next.
+
+Research routing rules:
+
+- initialization is idempotent and occurs only for an explicit init task;
+- exploration writes every action and finding to persistent research state;
+- verification runs only for claims meeting the task's material triggers; if
+  none qualify, spend no verification budget and complete the task only when
+  its quality condition permits that outcome;
+- reporting runs once after sufficient exploration and selective verification,
+  and writes the evidence base consumed by dependent analysis/drafting tasks;
+- `speckit.research.status` is never a mandatory protocol task; use its
+  read-only behavior only when inspecting or resuming interrupted state;
+- if research remains insufficient for the report task's quality condition,
+  leave that task and its dependents unchecked and report the evidence gap.
+
+### 6. Execute tasks
 
 Process phases and dependencies in order:
 
@@ -120,7 +161,7 @@ After a task succeeds and its quality condition passes, change only its
 checkbox from `[ ]` to `[X]` in `tasks.md`. Report progress after each completed
 task.
 
-### 6. Handle failures
+### 7. Handle failures
 
 - On failure of a non-parallel task, stop dependent work, leave its checkbox
   unchecked, and report the failure with the evidence needed to resume.
@@ -131,7 +172,7 @@ task.
 - Do not mark partial work complete.
 - Do not silently weaken a task's quality condition to make it pass.
 
-### 7. Validate completion
+### 8. Validate completion
 
 When all executable tasks finish:
 

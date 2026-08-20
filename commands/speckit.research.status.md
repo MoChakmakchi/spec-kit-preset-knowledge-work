@@ -29,13 +29,13 @@ Optional:
 
 ### 1. Locate research state
 
-Resolve `RESEARCH_DIR` exactly as in `/speckit.research-init`, including custom
+Resolve `RESEARCH_DIR` exactly as in `/speckit.research.init`, including custom
 `state.directory` and direct use of `state.fallback_directory`.
 
 If no initialized research state exists, say so and recommend:
 
 ```text
-/speckit.research-init
+/speckit.research.init
 ```
 
 Do not create or repair state.
@@ -55,7 +55,7 @@ Read the resolved rendering sizes and context cap from `budget.md`, then load:
 Do not read full `evidence.md`, `spec.md`, `plan.md`, or unrelated files.
 
 For legacy initialized state without an `## Active Configuration` section,
-resolve non-budget settings using `/speckit.research-init` precedence and note
+resolve non-budget settings using `/speckit.research.init` precedence and note
 that the persistent configuration is missing. Do not repair it from this
 read-only command and never reset the budget table.
 
@@ -102,15 +102,15 @@ rather than inferring it.
 Choose one recommendation from the state:
 
 1. Important critical claims need verification and verification budget remains
-   → `/speckit.research-verify`.
+   → `/speckit.research.verify`.
 2. Material mission/question gaps remain and exploration budget remains
-   → `/speckit.research-explore <question>`.
+   → `/speckit.research.explore <question>`.
 3. Research has low marginal gain, budget is exhausted, or remaining gaps are
-   non-material → `/speckit.research-report`.
+   non-material → `/speckit.research.report`.
 4. Research is adequately complete and important claims are sufficiently
-   verified → `/speckit.research-report`, then `/speckit.plan` or
+   verified → `/speckit.research.report`, then `/speckit.plan` or
    `/speckit.tasks`.
-5. Research state is empty → `/speckit.research-explore <mission>`.
+5. Research state is empty → `/speckit.research.explore <mission>`.
 
 State the reason in one sentence.
 

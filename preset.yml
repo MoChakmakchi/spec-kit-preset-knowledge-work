@@ -98,6 +98,24 @@ provides:
       description: "Create a research or knowledge-work plan"
       replaces: "speckit.plan"
 
+    - type: "command"
+      name: "speckit.clarify"
+      file: "commands/speckit.clarify.md"
+      description: "Clarify material knowledge-work brief ambiguities"
+      replaces: "speckit.clarify"
+
+    - type: "command"
+      name: "speckit.tasks"
+      file: "commands/speckit.tasks.md"
+      description: "Generate dependency-ordered knowledge-work tasks"
+      replaces: "speckit.tasks"
+
+    - type: "command"
+      name: "speckit.implement"
+      file: "commands/speckit.implement.md"
+      description: "Execute knowledge-work tasks and produce the deliverable"
+      replaces: "speckit.implement"
+
     # Research commands
     # Adapted from the Research Harness methodology and maintained directly
     # by this preset. These are new commands, not core Spec Kit overrides.
